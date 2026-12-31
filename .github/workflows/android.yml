@@ -21,10 +21,12 @@ jobs:
         if: env.KHOA != ''
         run: |
           python3 - <<'P'
-          import base64, json, os
-          o = json.loads(base64.b64decode(os.environ['KHOA'])); f = os.environ['RUNNER_TEMP'] + '/upload.jks'; open(f, 'wb').write(base64.b64decode(o['jks']))
-          print(f"::add-mask::{o['storepass']}"); print(f"::add-mask::{o['keypass']}")
-          open(os.environ['GITHUB_ENV'], 'a').write(f"KEYSTORE_FILE={f}\nKEYSTORE_PASSWORD={o['storepass']}\nKEY_PASSWORD={o['keypass']}\nKEY_ALIAS={o['alias']}\nDAKY=1\n")
+          import base64, json, os, subprocess, re
+          o = json.loads(base64.b64decode(os.environ['KHOA'].strip())); t = os.environ['RUNNER_TEMP']; print(f"::add-mask::{o['pass']}"); open(t + '/k.pfx', 'wb').write(base64.b64decode(o['pfx']))
+          l = subprocess.run(['keytool', '-list', '-v', '-storetype', 'PKCS12', '-keystore', t + '/k.pfx', '-storepass', o['pass']], capture_output=True, text=True, env={**os.environ, 'LC_ALL': 'C'}); a = re.search(r'Alias name: (.+)', l.stdout)
+          if not a: raise SystemExit('Không đọc được khóa ký: ' + l.stdout[:200])
+          print(re.search(r'SHA256: (.+)', l.stdout).group(0), re.search(r'Valid from.+', l.stdout).group(0))
+          open(os.environ['GITHUB_ENV'], 'a').write(f"KEYSTORE_FILE={t}/k.pfx\nKEYSTORE_PASSWORD={o['pass']}\nKEY_PASSWORD={o['pass']}\nKEY_ALIAS={a.group(1).strip()}\nDAKY=1\n")
           P
       - name: Dựng .aab phát hành
         working-directory: android
