@@ -1,0 +1,8 @@
+node_modules/
+*.jks
+*.keystore
+*.p8
+*.p12
+.DS_Store
+out/
+anh-thu/

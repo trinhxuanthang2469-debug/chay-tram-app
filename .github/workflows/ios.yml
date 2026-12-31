@@ -1,0 +1,55 @@
+name: iOS
+on:
+  workflow_dispatch:
+    inputs: { gui: { description: 'Ký và gửi lên App Store Connect', type: boolean, default: false } }
+  push: { branches: [main], paths: ['ios/**', 'src/**', 'www/**', 'tools/thu.js', '.github/workflows/ios.yml'] }
+jobs:
+  dung:
+    runs-on: macos-26
+    permissions: { contents: write }
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID || '9ZQ36U3BVM' }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID || '6377f428-9083-4775-a305-0316475e6844' }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      TEAM: ${{ secrets.APPLE_TEAM_ID || '5NAH3V7PV8' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: xcodebuild -version && npm ci && npm run native && npx cap sync ios
+      - name: Ký và gửi lên App Store Connect
+        if: inputs.gui && env.ASC_KEY_P8 != ''
+        run: |
+          set -eo pipefail
+          mkdir -p ~/.appstoreconnect/private_keys; K="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"; printf '%s\n' "$ASC_KEY_P8" > "$K"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          A="$RUNNER_TEMP/App.xcarchive"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath "$A" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} archive | tail -15
+          APP="$A/Products/Applications/App.app"; for f in "$APP"/Frameworks/*; do [ -e "$f" ] || continue; codesign --remove-signature "$f" || true; codesign -f -s - "$f"; done; codesign -f -s - "$APP"
+          cat > "$RUNNER_TEMP/x.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>export</string><key>teamID</key><string>$TEAM</string><key>signingStyle</key><string>automatic</string><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist "$RUNNER_TEMP/x.plist" -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}" | tail -15
+          cd "$RUNNER_TEMP"; rm -rf x; mkdir x; unzip -q out/*.ipa -d x; for f in x/Payload/App.app x/Payload/App.app/Frameworks/*; do echo "== $f"; codesign -dvv "$f" 2>&1 | grep -E "^Authority=Apple Dist" || echo "CHƯA KÝ ĐÚNG"; done
+          xcrun altool --upload-app --type ios -f out/*.ipa --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee tai.txt | tail -20; grep -q "UPLOAD SUCCEEDED" tai.txt
+      - name: Xóa khóa
+        if: always()
+        run: rm -rf ~/.appstoreconnect
+      - name: Chạy thử trên iPhone mô phỏng
+        if: ${{ !inputs.gui }}
+        run: |
+          set -eo pipefail
+          cp tools/thu.js www/ && sed -i '' 's#</body>#<script src="/thu.js"></script></body>#' www/index.html && npx cap sync ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build | tail -8
+          mkdir -p anh-thu; APP="$(find "$RUNNER_TEMP/dd/Build/Products" -name App.app -maxdepth 2 | head -1)"
+          DEV="$(xcrun simctl list devices available | grep -E 'iPhone [0-9]+ Pro Max \(' | tail -1 | grep -oE '[0-9A-F-]{36}')"
+          xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b; xcrun simctl install "$DEV" "$APP"; xcrun simctl launch "$DEV" vn.chaytramykhoa.app
+          t=0; for d in 8 18 14 14 14 14 14 14 12; do sleep $d; t=$((t+1)); xcrun simctl io "$DEV" screenshot anh-thu/i$t.png; done
+          xcrun simctl spawn "$DEV" log show --last 4m --predicate 'process == "App"' --style compact | grep -iE "⚡️|error|GADMobile" | tail -80 > anh-thu/nhat-ky.txt || true
+      - name: Lưu ảnh chạy thử vào nhánh anh-ios
+        if: always()
+        run: |
+          [ -d anh-thu ] || exit 0; cd anh-thu; git init -q -b anh-ios; git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Lần ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" anh-ios

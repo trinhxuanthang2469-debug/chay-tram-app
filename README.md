@@ -1,2 +1,3 @@
-# chay-tram-app
-Ứng dụng Chạy Trạm Y Khoa cho Android và iPhone
+# Chạy Trạm Y Khoa
+
+Vỏ Capacitor cho Android và iPhone. Nội dung lấy từ bản web: `node tools/dong-goi.mjs`.

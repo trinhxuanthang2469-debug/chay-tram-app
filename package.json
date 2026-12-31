@@ -1,0 +1,21 @@
+{
+  "name": "chay-tram-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chạy Trạm Y Khoa cho Android và iPhone (Capacitor)",
+  "scripts": { "native": "esbuild src/native.js --bundle --format=iife --target=es2020 --minify --outfile=www/native.js" },
+  "dependencies": {
+    "@capacitor-community/admob": "8.5.1",
+    "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/cli": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}
