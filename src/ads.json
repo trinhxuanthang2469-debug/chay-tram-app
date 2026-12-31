@@ -1,3 +1,3 @@
-{ "testing": true,
-  "androidBanner": "ca-app-pub-3940256099942544/9214589741", "androidFull": "ca-app-pub-3940256099942544/1033173712",
-  "iosBanner": "ca-app-pub-3940256099942544/2435281174", "iosFull": "ca-app-pub-3940256099942544/4411468910" }
+{ "testing": false,
+  "androidBanner": "ca-app-pub-2050727374201777/8553263380", "androidFull": "ca-app-pub-2050727374201777/2819865600",
+  "iosBanner": "ca-app-pub-2050727374201777/5312856529", "iosFull": "ca-app-pub-2050727374201777/6043338478" }

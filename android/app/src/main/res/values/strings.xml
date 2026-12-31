@@ -4,5 +4,5 @@
     <string name="title_activity_main">Chạy Trạm Y Khoa</string>
     <string name="package_name">vn.chaytramykhoa.app</string>
     <string name="custom_url_scheme">vn.chaytramykhoa.app</string>
-    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_app_id">ca-app-pub-2050727374201777~3203008981</string>
 </resources>
