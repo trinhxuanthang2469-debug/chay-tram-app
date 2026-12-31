@@ -55,7 +55,8 @@ const quangCao = async () => {
   try { let c = await AdMob.requestConsentInfo(); if (c.isConsentFormAvailable && c.status === AdmobConsentStatus.REQUIRED) c = await AdMob.showConsentForm(); if (c.canRequestAds === false && c.status === AdmobConsentStatus.REQUIRED) return; } catch { /* Việt Nam không thuộc vùng bắt buộc hỏi */ }
   try { await AdMob.initialize({ maxAdContentRating: 'Teen' });
     AdMob.addListener(BannerAdPluginEvents.SizeChanged, i => { if (i?.height) { cao = i.height; chua(); } });
-    AdMob.addListener(BannerAdPluginEvents.Loaded, () => { if (!coBang) { coBang = true; dangHien = null; bang(); } });
+    // Biểu ngữ tự làm mới có thể bật lại ở màn không đặt quảng cáo: mỗi lần tải xong đều xét lại
+    AdMob.addListener(BannerAdPluginEvents.Loaded, () => { coBang = true; dangHien = null; bang(); });
     AdMob.addListener(BannerAdPluginEvents.FailedToLoad, () => { if (!coBang) { dangHien = null; chua(); } });
     AdMob.addListener(InterstitialAdPluginEvents.Loaded, () => { sanFull = true; }); AdMob.addListener(InterstitialAdPluginEvents.Dismissed, napFull);
     try { const s = await AdMob.getAdaptiveBannerSize?.({ width: innerWidth }); cao = s?.height || 60; } catch { cao = 60; }
