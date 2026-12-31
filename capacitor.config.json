@@ -2,13 +2,13 @@
   "appId": "vn.chaytramykhoa.app",
   "appName": "Chạy Trạm Y Khoa",
   "webDir": "www",
-  "backgroundColor": "#12414a",
+  "backgroundColor": "#0F4C5C",
   "android": {
-    "backgroundColor": "#12414a",
+    "backgroundColor": "#0F4C5C",
     "allowMixedContent": false
   },
   "ios": {
-    "backgroundColor": "#12414a",
+    "backgroundColor": "#0F4C5C",
     "contentInset": "never",
     "scrollEnabled": false
   },
@@ -19,7 +19,7 @@
     },
     "LocalNotifications": {
       "smallIcon": "ic_stat_bao",
-      "iconColor": "#12414A"
+      "iconColor": "#0F4C5C"
     }
   }
 }
