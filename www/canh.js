@@ -45,7 +45,7 @@ new ResizeObserver(() => { doCo(); goi(); if (X.moc) henNhan(); }).observe(khung
 // ---------- Dữ liệu ----------
 export let ML = [], MOC = [], TRAM = []; let KHAC = { ct: {}, moc: {} }, MUC = {}; const MTRA = new Map();
 const lay = f => fetch(f).then(x => { if (!x.ok) throw new Error(f); return x.json(); });
-let san; export const khoi = () => san ||= Promise.all([khoiDau(), ...['/m/muc.json', 'mucluc.json', 'moc.json', 'tram.json', 'khac.json'].map(lay)]).then(([, m, a, b, c, d]) => { ML = a; MOC = b; TRAM = c; KHAC = d; m.forEach(x => { MUC[x.s] = x; }); a.forEach(x => MTRA.set(x.h + x.n, x)); b.forEach(x => { x.xuong = thuong(MTRA.get('xuong' + x.b)?.v || x.b); }); }).catch(e => { san = null; throw e; });
+let san; export const khoi = () => san ||= Promise.all([khoiDau(), ...['m/muc.json', 'mucluc.json', 'moc.json', 'tram.json', 'khac.json'].map(lay)]).then(([, m, a, b, c, d]) => { ML = a; MOC = b; TRAM = c; KHAC = d; m.forEach(x => { MUC[x.s] = x; }); a.forEach(x => MTRA.set(x.h + x.n, x)); b.forEach(x => { x.xuong = thuong(MTRA.get('xuong' + x.b)?.v || x.b); }); }).catch(e => { san = null; throw e; });
 export const thuong = s => s[0].toLowerCase() + s.slice(1);
 const daTai = new Set(), dangTai = new Map(), nghe = new Set();
 export const coHe = k => daTai.has(k);
@@ -76,7 +76,7 @@ export const dungSan = v => { if (sanK) xoayCham(v ? 0 : .00022); };
 // ---------- Xem tự do ----------
 let daXem = false;
 export const vaoXem = () => { tramLoc = tramSang = null; ghim.visible = false; doCo(); apDung(); if (X.nho) { cam.position.copy(X.nho[0]); dk.target.copy(X.nho[1]); chot(); X.nho = null; goi(); } else toiVung(X.vung); daXem = true; };
-export const raXem = () => { tuXoay = 0; bay_ = null; if (X.trong || X.bung) { X.trong = null; X.bung = 0; datBung(); } if (daXem) X.nho = [cam.position.clone(), dk.target.clone()]; daXem = false; lopNhan.replaceChildren(); };
+export const raXem = () => { tuXoay = 0; bay_ = null; const sau = !!X.trong; if (X.trong || X.bung) { X.trong = null; X.bung = 0; datBung(); } if (daXem) X.nho = sau ? null : [cam.position.clone(), dk.target.clone()]; daXem = false; lopNhan.replaceChildren(); };
 const nho = () => X.ls.push([new Set(X.an), X.rieng]);
 export const chonIt = it => { X.chon = it; X.mocChon = null; if (!it) X.mo = false; apDung(); X.doi(); };
 export const boc = () => { nho(); X.an.add(X.chon); X.rieng = null; chonIt(null); };
@@ -91,7 +91,7 @@ const cungBen = (a, b) => !a.ben || !b || a.ben === b;
 const KEM = { 'Tim': [['noitang', /leaflet|papillary muscle/]], 'Thận': [['dongmach', /renal/i]], 'Phổi': [['noitang', /bronchus|^Trachea$/]], 'Gan': [['tinhmach', /^Hepatic (portal vein|veins)$/], ['noitang', /^(Gallbladder|Cystic duct|Common hepatic duct)$/]], 'Tụy': [['noitang', /pancreatic duct|^Bile duct$/i]], 'Mắt': [['giacquan', /^(Lens|Iris)$/]], 'Tai trong': [['giacquan', /^(Cochlea|Malleus|Incus|Stapes|Tympanic membrane)$/]], 'Tuyến tiền liệt': [['noitang', /^(Seminal gland|Ejaculatory duct|Utricle)$/]], 'Tử cung': [['nu', /^(Ovary|Uterine tube|Vagina)$/]] };
 const HAIBEN = /^(Thận|Mắt|Tai trong)$/, HUONGNH = { 'Tai trong': [-.7, .3, .75], 'Não': [-.8, .25, .7], 'Tủy sống': [-.3, .1, -1], 'Mắt': [-.8, .25, .65], 'Tim': [-.1, .1, 1] };
 export const NHOM = ['Tim', 'Não', 'Phổi', 'Thận', 'Mắt', 'Tai trong', 'Gan', 'Dạ dày', 'Tụy', 'Tủy sống', 'Tử cung', 'Tuyến tiền liệt'];
-const TRONGCO = new Map(); export const napSau = () => khoi().then(() => fetch('/m/sau.json')).then(x => x.json()).then(m => { Object.assign(SAU, m); Object.values(m).forEach(x => x.cha.forEach(([h, n]) => { if (!TRONGCO.has(h + n)) TRONGCO.set(h + n, x.nh); })); }).catch(() => {});
+const TRONGCO = new Map(); export const napSau = () => khoi().then(() => fetch('m/sau.json')).then(x => x.json()).then(m => { Object.assign(SAU, m); Object.values(m).forEach(x => x.cha.forEach(([h, n]) => { if (!TRONGCO.has(h + n)) TRONGCO.set(h + n, x.nh); })); }).catch(() => {});
 /** Tên nhóm bên trong của một cấu trúc, hoặc undefined */
 export const nhomCua = it => it && (it.he === 'sau' ? SAU[it.en]?.nh : TRONGCO.get(it.he + it.en));
 export const moNhom = async (ten, tien, ben, chon) => { ben ||= HAIBEN.test(ten) ? 'phải' : ''; const heKem = (KEM[ten] || []).map(q => q[0]); await napSau(); const M = Object.values(SAU).filter(x => x.nh === ten), nhomCha = new Set(M.flatMap(x => x.cha.map(q => q.join('|')))); await tai([...new Set(['sau', ...heKem, ...[...nhomCha].map(q => q.split('|')[0])])], tien);
