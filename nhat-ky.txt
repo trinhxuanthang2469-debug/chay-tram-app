@@ -1,0 +1,150 @@
+01-01 04:16:33.442  1417  1562 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:33.446  1417  1562 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:34.535   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 04:16:34.547   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 04:16:34.655  1414  2222 I AiAiCaptions: Would enable com.google.android.apps.miphone.aiai.captions.downloadservice.CaptionsDownloadService but already enabled
+01-01 04:16:35.546  2255  2360 D Capacitor: Handling local request: https://localhost/anh/l-rap.webp
+01-01 04:16:35.805  1414  2222 I AiAiCaptions: generateAndDownloadSuperpack(): Successfully created manifest of superpack 'captions_i18n_v0_mandatory' (version 20240604), starting to download. Packs to skip: 
+01-01 04:16:35.806  1414  2222 I AiAiCaptions: generateAndDownloadSuperpack(): Successfully created manifest of superpack 'captions_i18n_v0_en-US' (version 20240604), starting to download. Packs to skip: 
+01-01 04:16:35.839  1193  1199 W s.nexuslauncher: Suspending all threads took: 8.033ms
+01-01 04:16:36.511  1414  2985 I AiAiCaptions: downloadSuperpack(): Successfully loaded embedded manifest of superpack 'captions_i18n_v0_mandatory' (version 20240604)
+01-01 04:16:36.515  1414  2979 I AiAiCaptions: downloadSuperpack(): Successfully loaded embedded manifest of superpack 'captions_i18n_v0_en-US' (version 20240604)
+01-01 04:16:36.816  1414  2985 I AiAiCaptions: downloadSuperpack(): Successfully downloaded superpack 'captions_i18n_v0_mandatory' version 20240604.
+01-01 04:16:38.034  1417  1562 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.035  1417  1562 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.036  1417  1562 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.036  1417  1562 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.036  1417  1562 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.036  1417  1562 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.036  1417  1587 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.037  1417  1587 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread fg]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:38.037  1417  1587 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:39.083  3536  3545 W .apps.messaging: Suspending all threads took: 5.633ms
+01-01 04:16:39.594  3536  3545 W .apps.messaging: Suspending all threads took: 5.924ms
+01-01 04:16:40.034   561   663 I RescueParty: Starting to observe: [com.google.android.ext.services, android], updated namespace: adservices
+01-01 04:16:41.115   561   591 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 04:16:42.031  1417  1562 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:42.031  1417  1562 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:42.031  1417  1587 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:42.031  1417  1562 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [Thread[fg,5,main]]
+01-01 04:16:42.031  1417  1562 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [Thread[fg,5,main]]
+01-01 04:16:42.031  1417  1562 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread com.android.providers.media.internal.modules.utils.BackgroundThread]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [Thread[fg,5,main]]
+01-01 04:16:42.031  1417  1562 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = [Thread[fg,5,main]]
+01-01 04:16:42.032  1417  1587 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Locked by thread fg]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:42.032  1417  1587 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@53f1d7f[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+01-01 04:16:43.043  1364  4287 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-01 04:16:43.043  1364  4287 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-01 04:16:43.386  1414  2985 I AiAiCaptions: downloadSuperpack(): Sync of superpack 'captions_i18n_v0_en-US' version 20240604 was completed but currently using active version 20210623
+01-01 04:16:43.386  1414  2985 I AiAiCaptions: downloadSuperpack(): Successfully downloaded superpack 'captions_i18n_v0_en-US' version 20240604.
+01-01 04:16:43.681  1168  3956 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.ads [CONTEXT service_id=204 ]
+01-01 04:16:43.681  1168  3956 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.ads
+01-01 04:16:43.687  1168  3956 I PTCommittedOperation: Receive new configuration for com.google.android.gms.ads
+01-01 04:16:43.914  1364  4291 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.ads [CONTEXT service_id=340 ]
+01-01 04:16:44.048  1364  4291 I AdservicesStatusTask: scheduling task by handle intent
+01-01 04:16:44.050  1168  4297 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.adsidentity [CONTEXT service_id=204 ]
+01-01 04:16:44.050  1168  4297 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.adsidentity
+01-01 04:16:44.340   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 04:16:45.497  1364  4286 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+01-01 04:16:45.738  1168  4300 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.admob [CONTEXT service_id=204 ]
+01-01 04:16:45.738  1168  4300 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.admob
+01-01 04:16:45.779  4311  4311 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 04:16:45.780  4311  4311 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 04:16:46.446  4001  4006 W gs.intelligence: Suspending all threads took: 6.111ms
+01-01 04:16:46.860  1364  4279 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-01 04:16:46.860  1364  4279 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-01 04:16:47.026  1168  4274 I PTCommittedOperation: Receive new configuration for com.google.android.gms.ads
+01-01 04:16:47.030  1364  4280 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.ads [CONTEXT service_id=340 ]
+01-01 04:16:47.033  1168  4295 W PlatformConfigurator: Update for unknown DeviceConfig package com.google.android.gms.ads [CONTEXT service_id=204 ]
+01-01 04:16:47.033  1168  4295 W PlatformConfigurator: daaf: No package exists for config package: com.google.android.gms.ads
+01-01 04:16:47.609  1364  4280 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-01 04:16:47.610  1364  4280 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-01 04:16:47.963   561   663 I RescueParty: Starting to observe: [com.google.android.ext.services, android], updated namespace: adservices
+01-01 04:16:48.053  1364  4283 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-01 04:16:48.053  1364  4283 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-01 04:16:48.394  1364  4270 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+01-01 04:16:48.504   561   663 I RescueParty: Starting to observe: [com.google.android.ext.services, android], updated namespace: adservices
+01-01 04:16:48.618  1364  4287 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-01 04:16:48.618  1364  4287 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-01 04:16:48.830  1364  4268 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+01-01 04:16:49.558  2255  2255 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+01-01 04:16:49.561  2255  2255 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 40036622, pluginId: AdMob, methodName: hideBanner
+01-01 04:16:49.561  2255  2255 V Capacitor: callback: 40036622, pluginId: AdMob, methodName: hideBanner, methodData: {}
+01-01 04:16:49.562  2367  2396 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 04:16:49.569  2255  2360 D Capacitor: Handling local request: https://localhost/m/nhe/co.glb
+01-01 04:16:49.570  2255  2255 V Capacitor/AdMob: Notifying listeners for event bannerAdSizeChanged
+01-01 04:16:49.643  2255  2255 I Capacitor/Console: File:  - Line 334 - Msg: {"width":0,"height":0}
+01-01 04:16:49.643  2255  2255 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+01-01 04:16:50.130  2255  2360 D Capacitor: Handling local request: https://localhost/m/van/co0.webp
+01-01 04:16:50.379  2255  2360 D Capacitor: Handling local request: https://localhost/m/sau.json
+01-01 04:16:50.381  2255  2360 D Capacitor: Handling local request: https://localhost/m/sau.json
+01-01 04:16:50.677  2255  2361 D Capacitor: Handling local request: https://localhost/m/nhe/sau.glb
+01-01 04:16:50.678  2255  2360 D Capacitor: Handling local request: https://localhost/m/sau.json
+01-01 04:16:50.679  2255  2361 D Capacitor: Handling local request: https://localhost/m/nhe/noitang.glb
+01-01 04:16:50.941  2255  2360 D Capacitor: Handling local request: https://localhost/m/van/noitang0.webp
+01-01 04:16:51.650  1364  4290 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-01 04:16:51.650  1364  4290 V Backup  : [CustomDownloadSchedulingIO] customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-01 04:16:51.989  1364  4268 I HomeStub: HomeStub re-evaluating module downloads on phenotype flags update [CONTEXT service_id=336 ]
+01-01 04:16:52.365  2255  2255 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+01-01 04:16:52.510  2255  2255 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 40036623, pluginId: Preferences, methodName: set
+01-01 04:16:52.512  2255  2255 V Capacitor: callback: 40036623, pluginId: Preferences, methodName: set, methodData: {"key":"on-y-khoa-demo-1","value":"{\"cai\":{\"truong\":\"\",\"nam\":\"1\",\"mon\":[\"gp\",\"mp\",\"hs\"],\"phut\":\"15 phút\",\"thi\":\"\"},\"the\":{},\"tram\":{},\"ngay\":{},\"bao\":[],\"lech\":0,\"phien\":null,\"xong\":null,\"diem\":{},\"choi\":{},\"meo\":{},\"tb\":null,\"maDem\":\"bf1c24fb-2bd3-4ded-895f-89e53831fe31\"}"}
+01-01 04:16:52.629  2255  2255 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+01-01 04:16:52.647  2255  2360 D Capacitor: Handling local request: https://localhost/m/noitang.glb
+01-01 04:16:52.655  2255  2360 D Capacitor: Handling local request: https://localhost/m/sau.glb
+01-01 04:16:56.741  3536  3665 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/multitask_experiment/multi_lite_9heads_plus_photo_suggest_20201118.tflite_1605907326457
+01-01 04:16:56.741  3536  3665 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/multitask_experiment/multi_lite_9heads_plus_photo_suggest_20201118.tflite_1605907326457)
+01-01 04:17:00.715  4373  4373 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 04:17:00.715  4373  4373 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 04:17:01.641   561   591 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 04:17:01.641   561   591 W IPCThreadState: Sending oneway calls to frozen process.
+01-01 04:17:02.694  1452  1496 I IPCThreadState: oneway function results for code 2 on binder at 0x7809eb5ec2f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+01-01 04:17:12.732   561   662 D ActivityManager: freezing 3475 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:17:14.702   561   655 D ActivityManager: sync unfroze 3475 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+01-01 04:17:14.708   561  1100 W ProcessStats: Tracking association SourceState{20c35a9 com.google.android.googlequicksearchbox:search/10144 ImpBg #6617} whose proc state 6 is better than process ProcessState{547ff09 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (18 skipped)
+01-01 04:17:14.838  1086  3460 D SettingsSliceProvider: 	at com.android.settings.slices.SettingsSliceProvider.loadSlice(SettingsSliceProvider.java:413)
+01-01 04:17:14.838  1086  3460 D SettingsSliceProvider: 	at com.android.settings.slices.SettingsSliceProvider.lambda$loadSliceInBackground$5(SettingsSliceProvider.java:444)
+01-01 04:17:15.289  4392  4392 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 04:17:15.290  4392  4392 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 04:17:15.922  1663  1948 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+01-01 04:17:15.965   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:15.966   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:15.973   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:15.974   430   442 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:15.976   430   442 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:15.976   430   442 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:17.627  2367  2396 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 04:17:17.627  2255  2255 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+01-01 04:17:17.628  2255  2255 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 40036624, pluginId: AdMob, methodName: resumeBanner
+01-01 04:17:17.628  2255  2255 V Capacitor: callback: 40036624, pluginId: AdMob, methodName: resumeBanner, methodData: {}
+01-01 04:17:17.630  2255  2255 V Capacitor/AdMob: Notifying listeners for event bannerAdSizeChanged
+01-01 04:17:17.630  2255  2255 D Capacitor/AdMob|BannerExecutor: Banner AD Resumed
+01-01 04:17:17.632  2255  2255 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+01-01 04:17:17.637  2255  2255 I Capacitor/Console: File:  - Line 334 - Msg: {"width":411,"height":64}
+01-01 04:17:17.642  2367  2396 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 04:17:17.679  1663  1948 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+01-01 04:17:17.688   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:17.688   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:17.691   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:17.692   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:17.693   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:17.694   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:19.295  1663  1873 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+01-01 04:17:19.323   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:19.323   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:19.330   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:19.337   430   430 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:19.360   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address 
+01-01 04:17:19.375   430  3573 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address 
+01-01 04:17:29.055  1364  3085 W ZappDownloader: No successful Zapp module downloads for requested modules [VisionBarcode.optional:242335100800:permitMetered, MapsCoreDynamite.integ:241610202100800, TfliteDynamiteDynamite.integ:264010405100800, MlkitBarcodeUi.optional:242335100800:permitMetered].
+01-01 04:17:29.071  1364  3085 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:241199801100000], [Cronetdynamite:242335190800], [Dynamiteloader:242335190000], [Dynamitemodulesa:242335190000], [Dynamitemodulesc:242335190000], [Googlecertificates:242335190000], [Mapsdynamite:242335190000], [Measurementdynamite:242335190000]]
+01-01 04:17:29.535   561   662 D ActivityManager: freezing 3475 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:17:29.580  4457  4457 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 04:17:29.581  4457  4457 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 04:17:43.986  4462  4462 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 04:17:43.986  4462  4462 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-01 04:17:46.490  1414  1929 I IPCThreadState: oneway function results for code 2 on binder at 0x7809eb6075f0 will be dropped but finished with status UNKNOWN_TRANSACTION
+01-01 04:17:51.364  2255  2255 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+01-01 04:17:51.365  2255  2255 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 40036625, pluginId: Preferences, methodName: set
+01-01 04:17:51.365  2255  2255 V Capacitor: callback: 40036625, pluginId: Preferences, methodName: set, methodData: {"key":"on-y-khoa-demo-1","value":"{\"cai\":{\"truong\":\"\",\"nam\":\"1\",\"mon\":[\"gp\",\"mp\",\"hs\"],\"phut\":\"15 phút\",\"thi\":\"\"},\"the\":{},\"tram\":{},\"ngay\":{},\"bao\":[],\"lech\":0,\"phien\":null,\"xong\":null,\"diem\":{},\"choi\":{},\"meo\":{},\"tb\":null,\"maDem\":\"bf1c24fb-2bd3-4ded-895f-89e53831fe31\"}"}
+01-01 04:17:51.366  2255  2255 I Capacitor/Console: File:  - Line 334 - Msg: undefined
+01-01 04:17:56.226  4470  4470 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-01 04:17:56.226  4470  4470 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
