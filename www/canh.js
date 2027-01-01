@@ -1,7 +1,7 @@
 // Cảnh 3D dùng chung: xem tự do, xem một cấu trúc từ lời giải, chạy trạm. Khung vẽ được chuyển giữa các màn hình.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { HE, DS, LO, SAU, NHE, goc, khoiDau, napHe, napDay, chamVao, kieu, chatLieu, may } from './mohinh.js';
+import { HE, DS, LO, SAU, NHE, goc, khoiDau, napHe, napDay, phucHoi, chamVao, kieu, chatLieu, may } from './mohinh.js';
 import { bo, dung } from './cham.js';
 
 export { HE, dung };
@@ -21,11 +21,15 @@ const ghim = new THREE.Group(); [['#0a3440', .0095], ['#ffd23f', .007]].forEach(
 // ---------- Vòng vẽ: chỉ vẽ khi có thay đổi. Đang xoay thì dùng bản nhẹ và giảm độ nét nếu máy chậm, dừng tay thì vẽ nét lại ----------
 let luc = 0, henNet = 0, truoc = 0, cham = 0, khungHinh = [];
 const datTl = v => { if (Math.abs(v - tl) < .02) return; tl = v; r.setPixelRatio(v); };
-const veNgay = () => { const d = cam.position.distanceTo(dk.target); cam.near = Math.max(.002, d / 60); cam.far = d + 6; cam.updateProjectionMatrix(); den.position.copy(cam.position).add(V3(.3, .7, .15).multiplyScalar(d)); den.target.position.copy(dk.target); den.target.updateMatrixWorld(); if (ghim.visible) ghim.scale.setScalar(cam.position.distanceTo(ghim.position)); may.f = khung.clientHeight * tl / 2 / Math.tan(cam.fov * Math.PI / 360) || 1000; let tong = 0; for (const lo of LO.values()) { lo.dong(); tong += lo.tong; } may.it = tong < 420000; r.render(canh, cam); datNhan(); };
+const mat = () => may.mat || r.getContext().isContextLost();
+const veNgay = () => { if (mat()) return; const d = cam.position.distanceTo(dk.target); cam.near = Math.max(.002, d / 60); cam.far = d + 6; cam.updateProjectionMatrix(); den.position.copy(cam.position).add(V3(.3, .7, .15).multiplyScalar(d)); den.target.position.copy(dk.target); den.target.updateMatrixWorld(); if (ghim.visible) ghim.scale.setScalar(cam.position.distanceTo(ghim.position)); may.f = khung.clientHeight * tl / 2 / Math.tan(cam.fov * Math.PI / 360) || 1000; let tong = 0; for (const lo of LO.values()) { lo.dong(); tong += lo.tong; } may.it = tong < 420000; r.render(canh, cam); datNhan(); };
 let hen = 0; const ve1 = t => { hen = 0; if (tuXoay && !bay_ && !dk.dangCam && truoc && t - truoc < 30) return goi(); if (bay_) bay_(t); else if (tuXoay && !dk.dangCam) { const v = cam.position.clone().sub(dk.target).applyAxisAngle(V3(0, 1, 0), Math.min(50, t - (truoc || t)) * tuXoay); cam.position.copy(dk.target).add(v); chot(); } const doi = dk.update(); const dt = t - truoc; truoc = t;
   if (may.dong && !tuXoay && dt > 4 && dt < 400) { khungHinh.push(dt); if (khungHinh.length > 60) khungHinh.shift(); cham = cham * .85 + dt * .15; if (cham > 23 && tl > .8) { datTl(Math.max(.75, tl * .85)); cham = 17; } }
   veNgay(); if (doi || bay_ || tuXoay) goi(); };
-const goi = () => { if (khung.isConnected && !document.hidden) hen ||= requestAnimationFrame(ve1); };
+const goi = () => { if (khung.isConnected && !document.hidden && !may.mat) hen ||= requestAnimationFrame(ve1); };
+// iOS có thể thu hồi ngữ cảnh đồ họa khi thiếu bộ nhớ: ngừng vẽ, được trả lại thì dựng lại mô hình từ bản nhẹ còn giữ
+r.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); may.mat = true; may.lanMat = (may.lanMat || 0) + 1; r.domElement.style.visibility = 'hidden'; cancelAnimationFrame(hen); hen = 0; });
+r.domElement.addEventListener('webglcontextrestored', () => { may.mat = false; may.lanTra = (may.lanTra || 0) + 1; r.domElement.style.visibility = ''; phucHoi(MUC); doCo(); goi(); });
 may.goi = goi; may.can = k => { if (!may.dong) napDay(k, MUC[k]); else canSau.add(k); }; const canSau = new Set();
 const net = () => { may.dong = false; khungHinh.length && (may.hinh = [...khungHinh]); khungHinh = []; cham = 0; datTl(DPR); canSau.forEach(k => napDay(k, MUC[k])); canSau.clear(); goi(); };
 dk.addEventListener('start', () => { dk.dangCam = true; bay_ = null; });

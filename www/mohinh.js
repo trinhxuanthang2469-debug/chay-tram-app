@@ -101,9 +101,13 @@ export async function napHe(he, M, tien) {
 /** Nạp bản đầy đủ khi nhìn gần */
 const dangDay = new Map(); export const napDay = (he, M) => { if (!dangDay.has(he)) dangDay.set(he, (async () => { const lo = LO.get(he), g = await giaiMa(await doc(`/m/${he}.glb`, M.kb)); await nghi(); const nhe = [...new Set(lo.ds.map(x => x.o.geometry))], day = nutCua(g).flatMap(luoiCua).map(q => q.geometry); if (nhe.length !== day.length) throw new Error('lệch số mảnh ' + he); lo.dung(new Map(nhe.map((a, i) => [a, day[i]]))); may.goi(); })().catch(e => console.warn('bản đầy đủ', e))); return dangDay.get(he); };
 
+/** Dựng lại bộ đệm và ảnh vân sau khi trình duyệt trả lại ngữ cảnh đồ họa. Bản đầy đủ sẽ tự nạp lại khi nhìn gần */
+export const phucHoi = MUC => { dangDay.clear(); for (const [he, lo] of LO) { lo.dung(); const M = MUC[he], u = vanCua(he); u.uVan.value = null; u.uCo.value = 0; if (M?.van) napVan(he, M.van, M.guong, () => may.goi()).catch(e => console.warn('ảnh vân', he, e)); } };
+
 // ---------- Nhận biết cấu trúc: vẽ ảnh mã cho một ô nhỏ quanh điểm chạm ----------
 const rt = new THREE.WebGLRenderTarget(9, 9), nenMa = new THREE.Scene(), vlMa = new THREE.ShaderMaterial({ side: 2, uniforms: { goc: { value: 0 } }, vertexShader: '#include <batching_pars_vertex>\nuniform int goc; flat varying int vI; void main(){ int id = int(getIndirectIndex(gl_DrawID)); vI = id; mat4 m = getBatchingMatrix(float(id)); gl_Position = projectionMatrix * viewMatrix * m * vec4(position, 1.); }', fragmentShader: 'uniform int goc; flat varying int vI; void main(){ int v = vI + goc; gl_FragColor = vec4(float(v & 255) / 255., float(v >> 8) / 255., 1., 1.); }' });
 export function chamVao(r, cam, w, h, x, y) {
+  if (may.mat || r.getContext().isContextLost()) return null;
   const thu = [], cat_ = [], tra = []; let n = 0; for (const lo of LO.values()) { if (!lo.nhom.visible) continue; lo.dong(); for (const b of [lo.dac, lo.trong]) { cat_.push([b, b.material]); const v = vlMa.clone(); v.uniforms.goc.value = n; b.material = v; thu.push(v); } tra.push([n, lo]); n += lo.ds.length; }
   const cha = goc.parent, c = r.getClearColor(new THREE.Color()), a = r.getClearAlpha(); cam.setViewOffset(w, h, x - 4, y - 4, 9, 9); nenMa.add(goc); r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(nenMa, cam);
   const px = new Uint8Array(324); r.readRenderTargetPixels(rt, 0, 0, 9, 9, px); r.setRenderTarget(null); r.setClearColor(c, a); cam.clearViewOffset(); cha.add(goc); cat_.forEach(([b, m]) => { b.material = m; }); thu.forEach(v => v.dispose());
